@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+
+
+@layer components {
+
+  /* Flex Center */
+  .flex-center {
+    @apply flex items-center justify-center;
+  }
+
+  /* Standard Container */
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4;
+  }
+
+  /* Card */
+  .card {
+    @apply bg-white rounded-xl shadow-md p-4;
+  }
+
+  /* Button Base */
+  .btn {
+    @apply px-4 py-2 rounded-lg font-medium transition duration-200;
+  }
+
+  /* Primary Button */
+  .btn-primary {
+    @apply bg-blue-500 text-white hover:bg-blue-600;
+  }
+
+  /* Input */
+  .input {
+    @apply w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500;
+  }
+
+
+}
