@@ -1,4 +1,5 @@
 import "./App.css";
+import Like from "./components/Like";
 import ListGroup from "./ListGroup";
 
 function App() {
@@ -6,11 +7,12 @@ function App() {
   const handleSelectItem = (item: string) => console.log(item);
   return (
     <>
-      <ListGroup
+      {/* <ListGroup
         items={items}
         heading="Cities"
         onSelectItem={handleSelectItem}
-      />
+      /> */}
+      <Like onClick={() => console.log("click me")} />
     </>
   );
 }

@@ -1,7 +1,6 @@
 import { useState } from "react";
-import Alert from "./Alert";
-import Button from "./button";
-import ProButton from "./ProButton";
+import Alert from "./components/Alert";
+import Button from "./components/Button";
 
 interface Props {
   items: string[];
@@ -12,6 +11,8 @@ interface Props {
 function ListGroup({ items, heading, onSelectItem }: Props) {
   //   const handleClick = (event: MouseEvent) => console.log(event);
   let [selectedItem, setSelectedItem] = useState(-1);
+  let [showAlerts, setShowAlerts] = useState(false);
+
   heading = "masood";
   return (
     <>
@@ -41,18 +42,34 @@ function ListGroup({ items, heading, onSelectItem }: Props) {
           ))
         )}
       </ul>
-
-      <Alert massage="this is a success massage" massageType="success" />
-      <Alert massage="this is an error massage" massageType="error" />
-      <Alert massage="this is a warning massage" massageType="warning" />
-      <Button btntype="primary" children="arimaasdasry asdasdasdasdasdasdasd" />
-      <Button btntype="secondary" />
-      <Button btntype="success" />
-      <Button btntype="danger" />
-      <Button btntype="warning" />
-      <Button btntype="info" />
-      <Button btntype="light" />
-      <Button btntype="dark" />
+      {showAlerts && (
+        <Alert
+          massage="این یک پیام موفقیت است!"
+          massageType="success"
+          onClose={() => setShowAlerts(false)}
+        />
+      )}
+      <Button
+        variant="primary"
+        children="arimaasdasry asdasdasdasdasdasdasd"
+        onClick={() => {
+          setShowAlerts(true);
+        }}
+      />
+      {showAlerts && (
+        <Alert
+          massage="این یک پیام موفقیت است!"
+          massageType="error"
+          onClose={() => setShowAlerts(false)}
+        />
+      )}
+      <Button
+        variant="danger"
+        children="arimaasdasry asdasdasdasdasdasdasd"
+        onClick={() => {
+          setShowAlerts(true);
+        }}
+      />
     </>
   );
 }
